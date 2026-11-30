@@ -27,7 +27,7 @@ jobs:
       - name: Validate TypeScript
         run: npm run check
       - name: Generate Raphael logo PNG
-        run: node -e "require('sharp')('assets/raphael-icon.svg').resize(512,512).png().toFile('assets/raphael-icon.png')"
+        run: node -e "const sharp=require('sharp'); Promise.all([sharp('assets/raphael-icon.svg').resize(512,512).png().toFile('assets/raphael-icon.png'),sharp('assets/raphael-avatar.svg').resize(512,512).png().toFile('assets/raphael-avatar.png')]).then(()=>console.log('Raphael logo and feminine avatar generated'))"
       - name: Generate Android project
         env:
           CI: 1
