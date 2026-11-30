@@ -26,6 +26,8 @@ jobs:
         run: npm install
       - name: Validate TypeScript
         run: npm run check
+      - name: Generate Raphael logo PNG
+        run: node -e "require('sharp')('assets/raphael-icon.svg').resize(512,512).png().toFile('assets/raphael-icon.png')"
       - name: Generate Android project
         env:
           CI: 1
@@ -34,13 +36,13 @@ jobs:
         run: |
           npx expo-modules-autolinking resolve --platform android --json > /tmp/expo-autolinking.json
           node -e "const d=require('/tmp/expo-autolinking.json'); console.log('AUTOLINKING MODULES:', JSON.stringify((d.modules||[]).map((m,i)=>({index:i,name:m.packageName||m.name,projects:(m.projects||[]).map(p=>({name:p.name,publication:p.publication}))})),null,2)); console.log('MODULE_5:', JSON.stringify(d.modules?.[5],null,2))"
-      - name: Build debug APK
+      - name: Build standalone release APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleRelease --no-daemon
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: raphael-ai-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: raphael-ai-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
