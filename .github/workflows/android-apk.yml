@@ -30,6 +30,10 @@ jobs:
         env:
           CI: 1
         run: npx expo prebuild --platform android
+      - name: Diagnose Expo Android autolinking metadata
+        run: |
+          npx expo-modules-autolinking resolve --platform android --json > /tmp/expo-autolinking.json
+          node -e "const d=require('/tmp/expo-autolinking.json'); console.log('AUTOLINKING MODULES:', JSON.stringify((d.modules||[]).map((m,i)=>({index:i,name:m.packageName||m.name,projects:(m.projects||[]).map(p=>({name:p.name,publication:p.publication}))})),null,2)); console.log('MODULE_5:', JSON.stringify(d.modules?.[5],null,2))"
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
