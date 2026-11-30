@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Raphael AI",
+    "slug": "raphael-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {"package":"com.raphaelai.assistant","versionCode":1},
+    "plugins":["expo-secure-store"],
+    "newArchEnabled": true
+  }
+}
