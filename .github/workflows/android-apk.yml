@@ -2,7 +2,7 @@ name: Raphael Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'upgrade/v1.7.0-complete-suite']
+    branches: [main, 'upgrade/v1.7.0-complete-suite', 'upgrade/v1.8.0-background-commands']
 jobs:
   build-apk:
     runs-on: ubuntu-latest
