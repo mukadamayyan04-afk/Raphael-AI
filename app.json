@@ -2,12 +2,12 @@
   "expo": {
     "name": "Raphael AI",
     "slug": "raphael-ai",
-    "version": "1.7.0",
+    "version": "1.7.1",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.raphaelai.assistant",
-      "versionCode": 15,
+      "versionCode": 16,
       "adaptiveIcon": {
         "foregroundImage": "./assets/raphael-icon.png",
         "backgroundColor": "#020711"
