@@ -1,5 +1,5 @@
-import React,{useEffect,useMemo,useState} from 'react';
-import {View,Text,TextInput,TouchableOpacity,ScrollView,StyleSheet,ActivityIndicator,KeyboardAvoidingView,Platform,Switch,Image} from 'react-native';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {View,Text,TextInput,TouchableOpacity,ScrollView,StyleSheet,ActivityIndicator,KeyboardAvoidingView,Platform,Switch,Image,Animated,Easing} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
 import * as SecureStore from 'expo-secure-store';
 import * as Speech from 'expo-speech';
@@ -25,6 +25,9 @@ export default function App(){
  const [notes,setNotes]=useState<string[]>([]); const [noteInput,setNoteInput]=useState('');
  const [audit,setAudit]=useState('No diagnostic has been run yet.');
  const [personality,setPersonality]=useState('Raphael');
+ const avatarMotion=useRef(new Animated.Value(0)).current;
+ const haloMotion=useRef(new Animated.Value(0)).current;
+ useEffect(()=>{const floatLoop=Animated.loop(Animated.sequence([Animated.timing(avatarMotion,{toValue:1,duration:2100,easing:Easing.inOut(Easing.sin),useNativeDriver:true}),Animated.timing(avatarMotion,{toValue:0,duration:2100,easing:Easing.inOut(Easing.sin),useNativeDriver:true})]));const haloLoop=Animated.loop(Animated.sequence([Animated.timing(haloMotion,{toValue:1,duration:1800,easing:Easing.inOut(Easing.ease),useNativeDriver:true}),Animated.timing(haloMotion,{toValue:0,duration:1800,easing:Easing.inOut(Easing.ease),useNativeDriver:true})]));floatLoop.start();haloLoop.start();return()=>{floatLoop.stop();haloLoop.stop();};},[avatarMotion,haloMotion]);
  useEffect(()=>{(async()=>{try{const raw=await SecureStore.getItemAsync('raphael_keys_v1');if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed)){const kept=parsed.filter((x:any)=>x&&Number.isInteger(x.id)&&x.id>=1&&x.id<=10&&(String(x.key||'').trim()||x.enabled)).map((x:any)=>({...makeSlot(x.id),...x})).sort((a:KeySlot,b:KeySlot)=>a.id-b.id);setSlots(kept.length?kept:[makeSlot(1)]);}}const saved=await SecureStore.getItemAsync('raphael_learning_v1');if(saved){const p=JSON.parse(saved);if(Array.isArray(p))setMemories(p.filter(x=>typeof x==='string').slice(0,30));}const n=await SecureStore.getItemAsync('raphael_notes_v1');if(n){const p=JSON.parse(n);if(Array.isArray(p))setNotes(p.filter(x=>typeof x==='string').slice(0,100));}}catch{setStatus('LOCAL STORAGE CHECK REQUIRED');}})();},[]);
  const activeKeys=useMemo(()=>slots.filter(s=>s.enabled&&s.key.trim()),[slots]);
  const persistSlots=async(next:KeySlot[])=>{setSlots(next);try{await SecureStore.setItemAsync('raphael_keys_v1',JSON.stringify(next));setStatus('API VAULT SAVED SECURELY');}catch{setStatus('KEY SAVE FAILED');}};
@@ -63,7 +66,7 @@ export default function App(){
     <Text style={s.homeDescriptionBalanced}>Your intelligent{"\n"}AI companion.</Text>
     <View style={s.homeAccentBalanced}/>
    </View>
-   <View style={s.homeAvatarWrap}><View style={s.homeAvatarHalo}/><Image source={require('./assets/raphael-avatar.png')} style={s.homeAvatarBalanced} resizeMode="cover"/></View>
+   <View style={s.homeAvatarWrap}><Animated.View style={[s.homeAvatarHalo,{opacity:haloMotion.interpolate({inputRange:[0,1],outputRange:[0.55,1]}),transform:[{scale:haloMotion.interpolate({inputRange:[0,1],outputRange:[0.96,1.045]})}]}]}/><Animated.Image source={require('./assets/raphael-avatar.png')} style={[s.homeAvatarBalanced,{transform:[{translateY:avatarMotion.interpolate({inputRange:[0,1],outputRange:[3,-7]})},{scale:avatarMotion.interpolate({inputRange:[0,1],outputRange:[1,1.012]})}]}]} resizeMode="cover"/></View>
   </View>
   <View style={s.homeCoreBalanced}>
    <View style={s.homeCoreOrb}><Ionicons name="aperture" size={34} color={colors.cyan}/></View>
