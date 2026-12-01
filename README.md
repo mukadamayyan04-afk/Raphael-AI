@@ -1,12 +1,12 @@
 # Raphael AI — Android assistant
 
-**Current app version:** 1.7.0 · **Android versionCode:** 15 · **Build:** GitHub Actions release APK
+**Current app version:** 1.7.1 · **Android versionCode:** 16 · **Build:** GitHub Actions release APK
 
 Raphael is a React Native / Expo Android assistant with a holographic interface, user-managed cloud API keys, voice output, opt-in speech-to-text, local reminders, screenshot-based gameplay feedback and basic Android app/settings handoffs.
 
 ## Working in 1.7.0
 
-- Dark holographic interface with animated Raphael avatar and Home, Chat, Vault, Skills, Evolve and Coach navigation.
+- Minimal black interface with a simple Home screen, Chat, Vault, Skills, Evolve and Coach navigation.
 - Up to 10 API key slots stored with Android SecureStore.
 - Providers: Universal API, Gemini, OpenAI, OpenRouter, Groq, Anthropic, Mistral, DeepSeek, Perplexity and Custom API.
 - Provider fallback attempts enabled keys in configured order. Universal API uses an OpenAI-compatible HTTPS endpoint and model ID.
@@ -65,3 +65,11 @@ A successful CI build proves compilation and packaging; it does not replace test
 ## Next native engineering work
 
 Live MediaProjection capture requires a consent-based Android foreground service and capture lifecycle. Notification reading requires an explicit Notification Listener grant and a native listener service. Call screening requires an explicitly selected Android call-screening role and cannot provide an unrestricted cellular call-audio bridge. Video-editor automation requires an editor-specific supported integration; generic Android share handoff is not equivalent to editing. PDF/vector RAG requires document parsing, chunking, embeddings and retrieval with source references. These are intentionally listed as incomplete until implemented and tested.
+
+
+## 1.7.1 interface update
+
+- Simplified black Home and Chat presentation.
+- Chat composer stays in the resized Android window while the keyboard is open; bottom navigation hides while typing to give the conversation more room.
+- Permission prompts are feature-triggered: photos for screenshot selection, microphone for voice input, and notifications when scheduling a reminder.
+- The Settings screen links to Android's per-app permission controls. Raphael does not request blanket or hidden access.
