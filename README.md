@@ -12,7 +12,11 @@ A React Native / Expo Android AI assistant with a female-presenting avatar, secu
 - Anthropic uses its Messages API; Gemini uses generateContent.
 - API keys are stored with Expo SecureStore on the device.
 - Female voice output uses the Android text-to-speech engine.
-- Permission-aware shortcuts open Android Wi-Fi, Bluetooth, Display, Sound, and Raphael app settings.
+- Home dashboard follows the compact RAPHAEL AI reference: API shortcut, online state, quick actions, and activity log.
+- Chat input keeps a stable React tree while typing; Android avoids the previous height-adjustment loop.
+- Quick actions include chat, voice output, diagnostics, and Wi-Fi settings.
+- Skills can open Android phone dialer, SMS composer, Clock/alarm, Wi-Fi, Bluetooth, Display, Sound, and Raphael app settings. Calls and messages remain user-confirmed in the system apps.
+- Assistant replies can be copied to the Android clipboard.
 
 ## API setup
 1. Open Vault.
@@ -23,8 +27,10 @@ A React Native / Expo Android AI assistant with a female-presenting avatar, secu
 
 Do not commit API keys or paste them into public chats. Never hardcode secrets in the source code.
 
-## Android control limitations
-Android does not grant ordinary apps unrestricted device control. This build opens supported system settings panels and the app-permission screen. Direct toggles, notification reading, app launching, and deeper automation require additional Android-native modules and explicit user-granted permissions; they are not represented as completed features here.
+## Android control and call assistant status
+Android does not grant ordinary apps unrestricted device control. This build opens supported system panels and system apps; it does not silently place calls or send messages. Incoming-call monitoring, answering, and AI speech to a caller are not active in this build. A proper caller-ID feature needs the user-selected Android call-screening role; answering calls needs a dialer/Telecom integration. Android's CallScreeningService is for caller identification and screening, not an AI call-audio bridge. These capabilities must be implemented natively and tested on the target phone before being described as working. See the Android Telecom documentation: https://developer.android.com/develop/connectivity/telecom
+
+Notification reading, direct system toggles, broad app launching, and deeper automation also require additional Android-native modules and explicit user-granted permissions.
 
 ## Build
 - `npm install`
