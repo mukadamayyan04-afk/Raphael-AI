@@ -27,6 +27,12 @@ A React Native / Expo Android AI assistant with a female-presenting avatar, secu
 
 Do not commit API keys or paste them into public chats. Never hardcode secrets in the source code.
 
+## Build 1.4.0 additions and verified scope
+- Knowledge Vault supports local note search; matching notes are attached to chat context using simple keyword matching (not vector search, embeddings, or PDF ingestion).
+- Existing memory remains user-approved and stored locally. No autonomous code modification is performed.
+- Voice output is available through Android text-to-speech. Voice input, notification listener, full native action engine, image generation, and incoming-call monitoring/answering/live AI caller speech are not implemented in this release.
+- Android shortcuts open supported system apps/settings; they do not silently change protected settings or perform calls/messages.
+
 ## Android control and call assistant status
 Android does not grant ordinary apps unrestricted device control. This build opens supported system panels and system apps; it does not silently place calls or send messages. Incoming-call monitoring, answering, and AI speech to a caller are not active in this build. A proper caller-ID feature needs the user-selected Android call-screening role; answering calls needs a dialer/Telecom integration. Android's CallScreeningService is for caller identification and screening, not an AI call-audio bridge. These capabilities must be implemented natively and tested on the target phone before being described as working. See the Android Telecom documentation: https://developer.android.com/develop/connectivity/telecom
 
