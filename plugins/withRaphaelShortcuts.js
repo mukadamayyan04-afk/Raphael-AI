@@ -23,12 +23,16 @@ module.exports = function withRaphaelShortcuts(config) {
   config = withDangerousMod(config, ['android', async (mod) => {
     const resDir = path.join(mod.modRequest.platformProjectRoot, 'app', 'src', 'main', 'res', 'xml');
     fs.mkdirSync(resDir, { recursive: true });
+    const valuesDir = path.join(mod.modRequest.platformProjectRoot, 'app', 'src', 'main', 'res', 'values');
+    fs.mkdirSync(valuesDir, { recursive: true });
+    const stringsXml = '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="raphael_shortcut_chat_short">Quick Chat</string>\n    <string name="raphael_shortcut_chat_long">Open Raphael chat</string>\n    <string name="raphael_shortcut_voice_short">Voice</string>\n    <string name="raphael_shortcut_voice_long">Open Raphael voice</string>\n</resources>';
+    fs.writeFileSync(path.join(valuesDir, 'raphael_shortcut_strings.xml'), stringsXml);
     const xml = `<?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
-    <shortcut android:shortcutId="raphael_quick_chat" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="Quick Chat" android:shortcutLongLabel="Open Raphael chat">
+    <shortcut android:shortcutId="raphael_quick_chat" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/raphael_shortcut_chat_short" android:shortcutLongLabel="@string/raphael_shortcut_chat_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="${PACKAGE}" android:targetClass="${PACKAGE}.MainActivity" android:data="raphael://quick-chat" />
     </shortcut>
-    <shortcut android:shortcutId="raphael_quick_voice" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="Voice" android:shortcutLongLabel="Open Raphael voice input">
+    <shortcut android:shortcutId="raphael_quick_voice" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/raphael_shortcut_voice_short" android:shortcutLongLabel="@string/raphael_shortcut_voice_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="${PACKAGE}" android:targetClass="${PACKAGE}.MainActivity" android:data="raphael://quick-voice" />
     </shortcut>
 </shortcuts>`;
