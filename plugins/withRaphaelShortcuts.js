@@ -28,7 +28,7 @@ module.exports = function withRaphaelShortcuts(config) {
     <shortcut android:shortcutId="raphael_quick_chat" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="Quick Chat" android:shortcutLongLabel="Open Raphael chat">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="${PACKAGE}" android:targetClass="${PACKAGE}.MainActivity" android:data="raphael://quick-chat" />
     </shortcut>
-    <shortcut android:shortcutId="raphael_quick_voice" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="Quick Voice" android:shortcutLongLabel="Open Raphael voice input">
+    <shortcut android:shortcutId="raphael_quick_voice" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="Voice" android:shortcutLongLabel="Open Raphael voice input">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="${PACKAGE}" android:targetClass="${PACKAGE}.MainActivity" android:data="raphael://quick-voice" />
     </shortcut>
 </shortcuts>`;
