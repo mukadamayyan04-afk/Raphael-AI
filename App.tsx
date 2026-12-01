@@ -68,7 +68,7 @@ export default function App(){
   </TouchableOpacity>
   <TouchableOpacity style={s.homeStartButton} onPress={()=>setTab('Chat')} activeOpacity={0.85}><Ionicons name="play" size={20} color="#061326"/><Text style={s.homeStartText}>START CONVERSATION</Text></TouchableOpacity>
   <View style={s.homeQuickGrid}>
-   <TouchableOpacity style={s.homeQuickCard} onPress={()=>setTab('Vault')}><Ionicons name="shield-lock" size={25} color={colors.cyan}/><View><Text style={s.homeQuickTitle}>API Vault</Text><Text style={s.homeQuickSub}>Manage API Keys</Text></View></TouchableOpacity>
+   <TouchableOpacity style={s.homeQuickCard} onPress={()=>setTab('Vault')}><Ionicons name="lock-closed" size={25} color={colors.cyan}/><View><Text style={s.homeQuickTitle}>API Vault</Text><Text style={s.homeQuickSub}>Manage API Keys</Text></View></TouchableOpacity>
    <TouchableOpacity style={s.homeQuickCard} onPress={()=>setTab('Skills')}><Ionicons name="cube" size={25} color={colors.cyan}/><View><Text style={s.homeQuickTitle}>Skills</Text><Text style={s.homeQuickSub}>Explore Features</Text></View></TouchableOpacity>
    <TouchableOpacity style={s.homeQuickCard} onPress={()=>setTab('Knowledge')}><Ionicons name="book" size={25} color={colors.cyan}/><View><Text style={s.homeQuickTitle}>Knowledge</Text><Text style={s.homeQuickSub}>Your Personal Library</Text></View></TouchableOpacity>
    <TouchableOpacity style={s.homeQuickCard} onPress={()=>setTab('Evolution')}><Ionicons name="trending-up" size={25} color={colors.cyan}/><View><Text style={s.homeQuickTitle}>Evolution</Text><Text style={s.homeQuickSub}>Self-Improve</Text></View></TouchableOpacity>
@@ -76,7 +76,7 @@ export default function App(){
   <Text style={s.homeOverviewTitle}>SYSTEM OVERVIEW</Text>
   <View style={s.homeOverviewRow}>
    <View style={s.homeOverviewCard}><Ionicons name="hardware-chip" size={22} color={colors.cyan}/><Text style={s.homeOverviewLabel}>AI Providers</Text><Text style={s.homeOverviewValue}>{activeKeys.length} Active</Text></View>
-   <View style={s.homeOverviewCard}><Ionicons name="brain" size={22} color={colors.violet}/><Text style={s.homeOverviewLabel}>Memory</Text><Text style={s.homeOverviewValue}> {memories.length?'Enabled':'Ready'}</Text></View>
+   <View style={s.homeOverviewCard}><Ionicons name="bulb" size={22} color={colors.violet}/><Text style={s.homeOverviewLabel}>Memory</Text><Text style={s.homeOverviewValue}> {memories.length?'Enabled':'Ready'}</Text></View>
    <View style={s.homeOverviewCard}><Ionicons name="shield-checkmark" size={22} color={colors.green}/><Text style={s.homeOverviewLabel}>Privacy</Text><Text style={s.homeOverviewValue}>Protected</Text></View>
   </View>
  </ScrollView>;
