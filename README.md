@@ -1,70 +1,75 @@
-# Raphael AI
+# Raphael AI — Android assistant
 
-A React Native / Expo Android AI assistant with a female-presenting avatar, secure API vault, and permission-aware Android shortcuts.
+**Current app version:** 1.7.1 · **Android versionCode:** 16 · **Build:** GitHub Actions release APK
 
-## Current features
-- Dark holographic interface with animated Raphael avatar.
-- Five primary tabs: Home, Chat, Vault, Skills, Evolve.
-- API Vault supports up to 10 secure key slots.
-- **Universal API is the primary provider** and is attempted before enabled fallback providers.
-- Providers: Universal API, Gemini, OpenAI, OpenRouter, Groq, Anthropic, Mistral, DeepSeek, Perplexity, and Custom API.
-- OpenAI-compatible gateways can be configured with a custom HTTPS endpoint and model ID.
-- Anthropic uses its Messages API; Gemini uses generateContent.
-- API keys are stored with Expo SecureStore on the device.
-- Female voice output uses the Android text-to-speech engine.
-- Home dashboard follows the compact RAPHAEL AI reference: API shortcut, online state, quick actions, and activity log.
-- Chat input keeps a stable React tree while typing; Android avoids the previous height-adjustment loop.
-- Quick actions include chat, voice output, diagnostics, and Wi-Fi settings.
-- Skills can open Android phone dialer, SMS composer, Clock/alarm, Wi-Fi, Bluetooth, Display, Sound, and Raphael app settings. Calls and messages remain user-confirmed in the system apps.
-- Assistant replies can be copied to the Android clipboard.
+Raphael is a React Native / Expo Android assistant with a holographic interface, user-managed cloud API keys, voice output, opt-in speech-to-text, local reminders, screenshot-based gameplay feedback and basic Android app/settings handoffs.
+
+## Working in 1.7.0
+
+- Minimal black interface with a simple Home screen, Chat, Vault, Skills, Evolve and Coach navigation.
+- Up to 10 API key slots stored with Android SecureStore.
+- Providers: Universal API, Gemini, OpenAI, OpenRouter, Groq, Anthropic, Mistral, DeepSeek, Perplexity and Custom API.
+- Provider fallback attempts enabled keys in configured order. Universal API uses an OpenAI-compatible HTTPS endpoint and model ID.
+- Provider-specific Get API Key links open the provider's key page.
+- Female-presenting voice output uses the Android text-to-speech engine; actual voice gender depends on the device TTS voice installed by the user.
+- **Voice input:** speech-to-text starts only when the user taps the microphone and grants microphone/speech permissions. It uses Android's available speech recognition service; availability and language support depend on the device.
+- **Local reminders:** user-entered reminders can schedule on-device notifications after notification permission is granted.
+- **Gameplay Coach:** the user selects a still screenshot and Gemini Vision analyses only that image.
+- Local, user-approved memory and a local notes vault with keyword search.
+- Supported Android handoffs: dialer, SMS composer, Clock and selected Settings screens. The user confirms calls/messages in the system app.
+- Copy assistant replies to the clipboard.
+
+## Capability audit — do not overstate these
+
+| Capability | Actual status in 1.7.0 |
+|---|---|
+| Live screen reading / continuous gameplay watching | **Not implemented.** Coach reviews a still image selected by the user. |
+| Gameplay video analysis / frame extraction | **Not implemented.** |
+| Automatic editing inside another video editor | **Not implemented.** No editor-specific automation API is present. |
+| Android device control | **Partial.** Opens supported system screens/apps; no unrestricted control or silent protected-setting changes. |
+| Notification reading from other apps | **Not implemented.** Permission to post Raphael's own reminders is not notification-listener access. |
+| Incoming call assistant | **Not implemented.** No CallScreeningService, default-dialer role or call-audio bridge is included. |
+| PDF ingestion / vector RAG with citations | **Not implemented.** Knowledge Vault is local text notes + keyword matching only. |
+| Self-evolving code / autonomous skill installation | **Not implemented.** Memory is user-approved; diagnostics do not rewrite code. |
+| Wake phrase / always-on listening | **Not implemented.** Voice capture is tap-to-start only. |
+| Image generation | **Not implemented.** |
+
+## Android permission behavior
+
+- Notifications are requested on first launch for Raphael's own reminders.
+- Photo-library access is requested for the screenshot picker.
+- Microphone and speech recognition permissions are requested only when the user taps the microphone.
+- Raphael does not request call-log, contacts, accessibility, notification-listener or screen-capture access in this build because the corresponding native features are not implemented.
+- Permissions can be changed later in Android Settings.
 
 ## API setup
+
 1. Open Vault.
-2. Add the Universal API key and its HTTPS OpenAI-compatible endpoint first.
-3. Add one or more provider-specific fallback keys in additional slots.
-4. Enable only the keys you want Raphael to use. Universal API is always tried first when enabled.
-5. Set model IDs supported by your API account.
-
-Do not commit API keys or paste them into public chats. Never hardcode secrets in the source code.
-
-## Build 1.4.0 additions and verified scope
-- Knowledge Vault supports local note search; matching notes are attached to chat context using simple keyword matching (not vector search, embeddings, or PDF ingestion).
-- Existing memory remains user-approved and stored locally. No autonomous code modification is performed.
-- Voice output is available through Android text-to-speech. Voice input, notification listener, full native action engine, image generation, and incoming-call monitoring/answering/live AI caller speech are not implemented in this release.
-- Android shortcuts open supported system apps/settings; they do not silently change protected settings or perform calls/messages.
-
-## Android control and call assistant status
-Android does not grant ordinary apps unrestricted device control. This build opens supported system panels and system apps; it does not silently place calls or send messages. Incoming-call monitoring, answering, and AI speech to a caller are not active in this build. A proper caller-ID feature needs the user-selected Android call-screening role; answering calls needs a dialer/Telecom integration. Android's CallScreeningService is for caller identification and screening, not an AI call-audio bridge. These capabilities must be implemented natively and tested on the target phone before being described as working. See the Android Telecom documentation: https://developer.android.com/develop/connectivity/telecom
-
-Notification reading, direct system toggles, broad app launching, and deeper automation also require additional Android-native modules and explicit user-granted permissions.
+2. Add a Universal API key with its OpenAI-compatible HTTPS endpoint and model ID, or select a specific provider.
+3. Add additional keys in other slots if desired.
+4. Enable only the providers you want Raphael to use.
+5. Keep API keys private. Never commit them to source control or paste them into public chats.
 
 ## Build
+
+The workflow `.github/workflows/android-apk.yml` runs TypeScript validation, Expo prebuild and Gradle release assembly. It uploads the release APK as a GitHub Actions artifact.
+
 - `npm install`
 - `npx expo install --fix`
-- `npx expo run:android` or use the repository's GitHub Actions APK workflow.
+- `npm run check`
+- `npx expo prebuild --platform android`
+- `cd android && ./gradlew assembleRelease`
 
-## Security
-- Keys remain in Android SecureStore.
-- Requests are sent to the configured API provider.
-- Use HTTPS endpoints only.
-- Sensitive device actions should require explicit confirmation.
+A successful CI build proves compilation and packaging; it does not replace testing on the target Redmi phone. Install and verify permissions, voice input, reminders, each API provider, screenshot selection and app handoffs on-device before treating them as production-verified.
+
+## Next native engineering work
+
+Live MediaProjection capture requires a consent-based Android foreground service and capture lifecycle. Notification reading requires an explicit Notification Listener grant and a native listener service. Call screening requires an explicitly selected Android call-screening role and cannot provide an unrestricted cellular call-audio bridge. Video-editor automation requires an editor-specific supported integration; generic Android share handoff is not equivalent to editing. PDF/vector RAG requires document parsing, chunking, embeddings and retrieval with source references. These are intentionally listed as incomplete until implemented and tested.
 
 
-## Raphael AI 1.5.0 — Gameplay Coach
+## 1.7.1 interface update
 
-This release adds a **user-selected gameplay screenshot review** flow:
-- Choose a screenshot from the device gallery using Android's photo picker permission.
-- Analyse the selected still image with an enabled Gemini API key.
-- Receive evidence-limited coaching notes and copy the report.
-- The app does not run hidden screen recording or capture other apps in the background.
-
-### Important capability boundaries
-- This is screenshot-based review, **not live screen reading or continuous gameplay monitoring**.
-- Live Android screen capture requires a native MediaProjection foreground-service implementation and explicit Android consent; it is not shipped in this release.
-- Gameplay video analysis/frame extraction is not shipped in this release.
-- Video-editor automation is not shipped. Raphael can only hand off media to an editor after an app-specific integration is implemented and tested.
-- Screen accessibility inspection, full device-control automation, PDF ingestion/vector RAG and incoming-call answering remain unimplemented.
-- Analysis is limited to visible evidence in the selected screenshot. It cannot infer hidden game state, exact reaction time, hitboxes or unseen events.
-
-### Build
-The GitHub Actions workflow `.github/workflows/android-apk.yml` builds the release APK on pushes to `main`. The release version is 1.5.0 (Android versionCode 13).
+- Simplified black Home and Chat presentation.
+- Chat composer stays in the resized Android window while the keyboard is open; bottom navigation hides while typing to give the conversation more room.
+- Permission prompts are feature-triggered: photos for screenshot selection, microphone for voice input, and notifications when scheduling a reminder.
+- The Settings screen links to Android's per-app permission controls. Raphael does not request blanket or hidden access.
