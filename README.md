@@ -48,3 +48,23 @@ Notification reading, direct system toggles, broad app launching, and deeper aut
 - Requests are sent to the configured API provider.
 - Use HTTPS endpoints only.
 - Sensitive device actions should require explicit confirmation.
+
+
+## Raphael AI 1.5.0 — Gameplay Coach
+
+This release adds a **user-selected gameplay screenshot review** flow:
+- Choose a screenshot from the device gallery using Android's photo picker permission.
+- Analyse the selected still image with an enabled Gemini API key.
+- Receive evidence-limited coaching notes and copy the report.
+- The app does not run hidden screen recording or capture other apps in the background.
+
+### Important capability boundaries
+- This is screenshot-based review, **not live screen reading or continuous gameplay monitoring**.
+- Live Android screen capture requires a native MediaProjection foreground-service implementation and explicit Android consent; it is not shipped in this release.
+- Gameplay video analysis/frame extraction is not shipped in this release.
+- Video-editor automation is not shipped. Raphael can only hand off media to an editor after an app-specific integration is implemented and tested.
+- Screen accessibility inspection, full device-control automation, PDF ingestion/vector RAG and incoming-call answering remain unimplemented.
+- Analysis is limited to visible evidence in the selected screenshot. It cannot infer hidden game state, exact reaction time, hitboxes or unseen events.
+
+### Build
+The GitHub Actions workflow `.github/workflows/android-apk.yml` builds the release APK on pushes to `main`. The release version is 1.5.0 (Android versionCode 13).
