@@ -2,12 +2,12 @@
   "expo": {
     "name": "Raphael AI",
     "slug": "raphael-ai",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.raphaelai.assistant",
-      "versionCode": 14,
+      "versionCode": 15,
       "adaptiveIcon": {
         "foregroundImage": "./assets/raphael-icon.png",
         "backgroundColor": "#020711"
@@ -28,6 +28,16 @@
         {
           "photosPermission": "Raphael uses photo access only when you choose a gameplay screenshot.",
           "cameraPermission": "Camera access is reserved for a feature you explicitly start."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Raphael to use the microphone only when you tap voice input.",
+          "speechRecognitionPermission": "Allow Raphael to convert your speech to text when you start voice input.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
         }
       ]
     ],
