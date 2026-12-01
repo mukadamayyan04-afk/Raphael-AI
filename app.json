@@ -2,12 +2,12 @@
   "expo": {
     "name": "Raphael AI",
     "slug": "raphael-ai",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.raphaelai.assistant",
-      "versionCode": 13,
+      "versionCode": 14,
       "adaptiveIcon": {
         "foregroundImage": "./assets/raphael-icon.png",
         "backgroundColor": "#020711"
@@ -15,7 +15,21 @@
       "softwareKeyboardLayoutMode": "resize"
     },
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "raphael-updates",
+          "color": "#57E6FF"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Raphael uses photo access only when you choose a gameplay screenshot.",
+          "cameraPermission": "Camera access is reserved for a feature you explicitly start."
+        }
+      ]
     ],
     "newArchEnabled": true,
     "icon": "./assets/raphael-icon.png",
