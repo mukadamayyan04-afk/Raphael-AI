@@ -1,6 +1,6 @@
 # Raphael AI — Android assistant
 
-**Current app version:** 1.7.1 · **Android versionCode:** 16 · **Build:** GitHub Actions release APK
+**Current app version:** 1.8.0 · **Android versionCode:** 17 · **Build:** GitHub Actions release APK
 
 Raphael is a React Native / Expo Android assistant with a holographic interface, user-managed cloud API keys, voice output, opt-in speech-to-text, local reminders, screenshot-based gameplay feedback and basic Android app/settings handoffs.
 
@@ -73,3 +73,18 @@ Live MediaProjection capture requires a consent-based Android foreground service
 - Chat composer stays in the resized Android window while the keyboard is open; bottom navigation hides while typing to give the conversation more room.
 - Permission prompts are feature-triggered: photos for screenshot selection, microphone for voice input, and notifications when scheduling a reminder.
 - The Settings screen links to Android's per-app permission controls. Raphael does not request blanket or hidden access.
+
+
+## 1.8.0 — background-aware commands
+
+- Android launcher shortcuts (long-press the Raphael icon) for **Quick Chat** and **Quick Voice**.
+- Quick Voice opens Chat and asks the user to tap the microphone; it does not silently activate the microphone.
+- Animated command-state banner for shortcut/notification entry, processing and completion.
+- Reminder notifications include an **Open Raphael** action. Tapping the notification or action reopens Chat.
+- Remembers the most recent external command label locally for up to 24 hours.
+- AppState tracking reports foreground/background transitions.
+- Settings links to Android app details for permission and battery/background controls.
+
+### Background and privacy limits
+
+This release does not run an always-on microphone, wake-word detector, hidden screen capture or unrestricted background service. Voice recognition starts only after the user taps the microphone and grants permission. Launcher shortcuts and notification actions open the app; they do not execute arbitrary commands while the app is closed. Battery optimisation exemptions are not silently requested: users review available controls in Android Settings. Test shortcuts, notification actions, process restart and reminder delivery on the target Redmi device.
